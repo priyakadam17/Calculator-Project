@@ -1,20 +1,32 @@
-function addStudent() {
+let display = document.getElementById("display");
 
-    let name = document.getElementById("name").value;
+function addValue(value) {
+    display.value += value;
+}
 
-    let roll = document.getElementById("roll").value;
+function clearDisplay() {
+    display.value = "";
+}
 
-    if (name === "" || roll === "") {
-        alert("Please enter all details");
-        return;
+function deleteLast() {
+    display.value = display.value.slice(0, -1);
+}
+
+function calculate() {
+    try {
+        if (!display.value || !/^[0-9+\-*/.() ]+$/.test(display.value)) {
+            throw new Error("Invalid");
+        }
+
+        let result = Function('"use strict"; return (' + display.value + ')')();
+
+        if (!Number.isFinite(result)) {
+            throw new Error("Invalid");
+        }
+
+        display.value = result;
+
+    } catch {
+        display.value = "Error";
     }
-
-    let li = document.createElement("li");
-
-    li.innerHTML = "Name: " + name + " | Roll No: " + roll;
-
-    document.getElementById("studentList").appendChild(li);
-
-    document.getElementById("name").value = "";
-    document.getElementById("roll").value = "";
 }

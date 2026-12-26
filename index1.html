@@ -1,22 +1,44 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Student Management System</title>
+    <title>My Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h1>Student Management System</h1>
+    <div class="calculator">
 
-    <input type="text" id="name" placeholder="Enter Student Name">
+        <h2>My First Calculator Project</h2>
 
-    <input type="text" id="roll" placeholder="Enter Roll Number">
+        <input type="text" id="display" readonly>
 
-    <button onclick="addStudent()">Add Student</button>
+        <div class="buttons">
+            <button onclick="clearDisplay()">C</button>
+            <button onclick="addValue('/')">/</button>
+            <button onclick="addValue('*')">*</button>
+            <button onclick="deleteLast()">DEL</button>
 
-    <h2>Student List</h2>
+            <button onclick="addValue('7')">7</button>
+            <button onclick="addValue('8')">8</button>
+            <button onclick="addValue('9')">9</button>
+            <button onclick="addValue('-')">-</button>
 
-    <ul id="studentList"></ul>
+            <button onclick="addValue('4')">4</button>
+            <button onclick="addValue('5')">5</button>
+            <button onclick="addValue('6')">6</button>
+            <button onclick="addValue('+')">+</button>
+
+            <button onclick="addValue('1')">1</button>
+            <button onclick="addValue('2')">2</button>
+            <button onclick="addValue('3')">3</button>
+            <button onclick="calculate()">=</button>
+
+            <button onclick="addValue('0')">0</button>
+            <button onclick="addValue('.')">.</button>
+        </div>
+
+    </div>
 
     <script src="script.js"></script>
 
